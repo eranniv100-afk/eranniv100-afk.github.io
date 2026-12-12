@@ -136,7 +136,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
         <p data-he>כלי חינמי לאופות ומעצבות עוגות: תמחור מדויק לפי חומרי גלם, היסטוריית הזמנות, רשימת קניות וייצוא לאקסל. ניתן להתקנה כאפליקציה בטלפון. חי ובשימוש של אופות מכל הארץ.</p>
         <p data-en>A free tool for bakers and cake designers: precise pricing by ingredient cost, order history, shopping list and Excel export. Installable as a phone app. Live and used by bakers across Israel.</p>
         <ul class="stack"><li>JavaScript</li><li>PWA</li><li>Vercel</li><li>EN/HE</li></ul>
-        <a class="link" href="https://sweetprice.vercel.app/" target="_blank" rel="noopener"><span data-he>לנסות את הכלי ←</span><span data-en>Try it live →</span></a>
+        <a class="link" href="https://sweetprice.vercel.app/?lang=he" data-link-in-page-language target="_blank" rel="noopener"><span data-he>לנסות את הכלי ←</span><span data-en>Try it live →</span></a>
       </article>
       <article class="card rv">
         <span class="kind"><span data-he>מערכת ניהול</span><span data-en>Management system</span></span>
@@ -154,7 +154,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
         <p data-he>אתר מלא לעסק — גלריית עבודות, קטלוג, ופנייה ישירה בוואטסאפ. נבנה כך שבעלת העסק מעדכנת אותו לבד.</p>
         <p data-en>A full business site — work gallery, catalogue and direct WhatsApp enquiry. Built so the owner updates it herself.</p>
         <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-        <a class="link" href="https://eranniv100-afk.github.io/noa-cakes/" target="_blank" rel="noopener"><span data-he>לצפייה באתר החי ←</span><span data-en>View live site →</span></a>
+        <a class="link" href="https://noa-cakes.netlify.app/" target="_blank" rel="noopener"><span data-he>לצפייה באתר החי ←</span><span data-en>View live site →</span></a>
       </article>
       <article class="card rv">
         <span class="kind"><span data-he>אבטחת מידע</span><span data-en>Security</span></span>
@@ -175,13 +175,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
         <div class="note"><span data-he>פרויקט פרטי · אשמח להדגים בשיחה</span><span data-en>Private project · happy to demo on a call</span></div>
       </article>
       <article class="card rv">
-        <span class="kind"><span data-he>דף נחיתה</span><span data-en>Landing page</span></span>
-        <h3 data-he>דף נחיתה לעסק סריגה</h3>
-        <h3 data-en>Knitting business landing page</h3>
-        <p data-he>דף אחד שמציג את העבודות ומוביל לפנייה. נטען מהר, נראה טוב בנייד, ועלה לאוויר תוך ימים.</p>
-        <p data-en>A single page that shows the work and drives enquiries. Fast, mobile-first, live within days.</p>
-        <ul class="stack"><li>JavaScript</li><li>CSS</li></ul>
-        <div class="note"><span data-he>פרויקט פרטי · אשמח להדגים בשיחה</span><span data-en>Private project · happy to demo on a call</span></div>
+        <span class="kind"><span data-he>אתר עסקי</span><span data-en>Business site</span></span>
+        <h3 data-he>אתר לעסק סריגה בעבודת יד</h3>
+        <h3 data-en>Handmade knitting business website</h3>
+        <p data-he>אתר בעברית ובאנגלית עם קטלוג מוצרים, סל שנשלח כהזמנה בוואטסאפ וטופס להזמנה אישית. נטען מהר ונראה טוב בנייד.</p>
+        <p data-en>A Hebrew and English site with a product catalogue, a basket that is sent as a WhatsApp order and a custom order form. Fast and mobile-first.</p>
+        <ul class="stack"><li>React</li><li>Vite</li><li>Vercel</li><li>EN/HE</li></ul>
+        <a class="link" href="https://roni-soreget.vercel.app/" target="_blank" rel="noopener"><span data-he>לצפייה באתר החי ←</span><span data-en>View live site →</span></a>
       </article>
       <article class="card rv">
         <span class="kind"><span data-he>אפליקציית web</span><span data-en>Web app</span></span>
@@ -259,11 +259,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
 })();
 (function(){
   var b=document.getElementById('lang');
+  var description=document.querySelector('meta[name="description"]');
+  var pageText={
+    he:{title:document.title,description:description.getAttribute('content')},
+    en:{title:'Niv Yitzhaki — websites and systems',description:'Websites and management systems for businesses, from a landing page to a full system. Hebrew and English, mobile-first.'}
+  };
+  function showLanguage(language){
+    document.documentElement.lang=language;
+    document.documentElement.dir=language==='en'?'ltr':'rtl';
+    b.textContent=language==='en'?'עב':'EN';
+    document.title=pageText[language].title;
+    description.setAttribute('content',pageText[language].description);
+    document.querySelectorAll('[data-link-in-page-language]').forEach(function(link){
+      var address=new URL(link.href);
+      address.searchParams.set('lang',language);
+      link.href=address.toString();
+    });
+  }
   b.addEventListener('click',function(){
-    var en=document.documentElement.lang==='en';
-    document.documentElement.lang=en?'he':'en';
-    document.documentElement.dir=en?'rtl':'ltr';
-    b.textContent=en?'EN':'עב';
+    showLanguage(document.documentElement.lang==='en'?'he':'en');
   });
 })();
 (function(){
