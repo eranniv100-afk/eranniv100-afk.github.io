@@ -41,6 +41,8 @@ h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-ba
 .btn.s{border:1px solid var(--ld);color:#fff;background:rgba(7,11,20,.4);backdrop-filter:blur(8px)}
 .btn.s:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
 .hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;font-size:.72rem;letter-spacing:.16em;color:rgba(255,255,255,.42);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;text-align:center}
+.drag-hint{display:none}
+.hero.has-model .drag-hint{display:inline}
 .hint i{width:1px;height:32px;background:linear-gradient(to bottom,var(--cyan),transparent);animation:dr 2s infinite}
 @keyframes dr{0%{opacity:0;transform:scaleY(.2)}40%{opacity:1}100%{opacity:0;transform:scaleY(1)}}
 .strip{background:var(--ink);color:#fff;border-top:1px solid var(--ld)}
@@ -115,7 +117,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
       <a class="btn s" href="#work"><span data-he>לעבודות שלי</span><span data-en>See my work</span></a>
     </div>
   </div>
-  <div class="hint"><span data-he>גרור את המודל · גלול למטה</span><span data-en>Drag the model · scroll down</span><i></i></div>
+  <div class="hint"><span data-he><span class="drag-hint">גרור את המודל · </span>גלול למטה</span><span data-en><span class="drag-hint">Drag the model · </span>Scroll down</span><i></i></div>
 </header>
 
 <div class="strip">
@@ -249,7 +251,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
 </section>
 
 <footer>© 2026 <span data-he>ניב יצחקי · נבנה בעצמי</span><span data-en>Niv Yitzhaki · built by me</span></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (function(){
   var els=document.querySelectorAll('.rv');
@@ -271,6 +273,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
   var cv=document.getElementById('gyro');
   if(!cv||typeof THREE==='undefined') return;
   var R; try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:innerWidth>820});}catch(e){return;}
+  cv.parentElement.classList.add('has-model');
   R.setPixelRatio(Math.min(devicePixelRatio,2));
   var host=cv.parentElement,sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);
   cam.position.z=8;
